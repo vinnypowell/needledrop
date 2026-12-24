@@ -1,0 +1,11 @@
+numpy
+onnxruntime
+pywebview
+sounddevice
+soundfile
+opencv-python-headless
+zxing-cpp
+mutagen
+Pillow
+cryptography
+pyinstaller

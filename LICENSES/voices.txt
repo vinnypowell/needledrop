@@ -1,0 +1,16 @@
+Natural voices (spoken prompts): credits and licences
+
+The spoken prompts use three free neural voices from the Piper project's voice collection (https://huggingface.co/rhasspy/piper-voices).
+They are inside the program and run on this computer only. The voices are unchanged copies.
+
+Voice (file name)                          Language   Licence of the recordings                        Source of the recordings
+-----------------------------------------  ---------  -----------------------------------------------  ----------------------------------------------
+Jenny (en_GB-jenny_dioco-medium)           English    Jenny (Dioco): attribution required, commercial  https://github.com/dioco-group/jenny-tts-dataset
+                                                      use permitted. The voice is called "Jenny (Dioco)".
+Alba (en_GB-alba-medium)                   English    CC BY 4.0                                        https://creativecommons.org/licenses/by/4.0/
+Northern English male                      English    CC BY-SA 4.0                                     the Piper voices page above
+  (en_GB-northern_english_male-medium)
+
+A note on where the voices come from: most Piper voices were made by fine-tuning the Piper "Lessac" voice (recordings by Lessac Technologies /
+Voice Factory, Blizzard Challenge 2013), whose own data licence is for research use. Needledrop is given away without charge. If you copy
+these voice files to use somewhere else, check each voice's licence and its origin for your own use.
