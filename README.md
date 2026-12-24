@@ -32,8 +32,8 @@ SmartScreen may ask: **More info**, then **Run anyway**.
 ## Discogs (optional)
 
 MusicBrainz look-up works straight away. Discogs often lists more pressings with their A and B sides, and needs your own free
-access token: create one at https://www.discogs.com/settings/developers and save it, on its own, in the text file
-`%LOCALAPPDATA%\MiniDiscManager\discogs-token.txt`. If you use MiniDisc Manager and have entered the token there, it is found already.
+access token: open **Settings**, press **Get a token**, then **Generate new token** on the Discogs page, paste it into the box and
+press **Save**. If you use MiniDisc Manager and have entered the token there, it is found already.
 
 ## MiniDisc
 

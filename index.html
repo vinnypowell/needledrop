@@ -289,6 +289,8 @@ dialog h3{font-size:14px;margin:12px 0 4px}
     <div class="row"><span id="folder2" class="grow dim"></span><button id="browse">Change folder</button></div>
     <h3>Album look-up</h3>
     <div id="dgstate" class="dim"></div>
+    <div class="row"><input id="dgtoken" type="password" class="grow" placeholder="Paste your Discogs access token" autocomplete="off" spellcheck="false"><button id="dgsave">Save</button><button id="dgremove">Remove</button></div>
+    <div class="row"><span class="grow dim">A token is free with a Discogs account: press Get a token, then “Generate new token” and paste it here. MiniDisc Manager uses the same one.</span><button id="dgpage">Get a token</button></div>
     <h3>Raw recordings</h3>
     <div class="row"><span id="storage" class="grow dim"></span></div>
   </section>
@@ -327,7 +329,7 @@ dialog h3{font-size:14px;margin:12px 0 4px}
     <div><b>Record crate</b> shows every saved album as a sleeve. Flick through with the mouse wheel, arrow keys or by dragging, pull one out, click the sleeve to turn it over (and again to turn it back), and play a side or the whole album. The crate has its own window, which you can resize; closing it stops the record.</div>
     <h3>Playing</h3>
     <div>The <b>🔊</b> button at the top plays anything you have saved, on this PC, a Sonos room or a Google TV. Windows may ask to allow Needledrop on your network the first time: choose Allow. Surround needs a TV or a Sonos soundbar.</div>
-    <div class="dim">Needledrop 1.0</div>
+    <div class="dim">Needledrop 1.0.1</div>
   </section>
 </dialog>
 <dialog id="board">
@@ -1096,7 +1098,8 @@ $("openhelp").onclick=()=>$("help").show();
 $("openmusic").onclick=()=>api("open",{folder:S.settings.folder});
 async function drawInfo(){
   const i=await api("info");
-  $("dgstate").textContent=i.discogs?"Discogs: using the token saved by MiniDisc Manager.":"Discogs: not linked (link it in MiniDisc Manager). MusicBrainz is still searched.";
+  $("dgstate").textContent=i.discogs?"Discogs: linked with the token saved on this PC.":"Discogs: not linked. MusicBrainz is still searched.";
+  $("dgremove").hidden=!i.discogs;
   $("storage").textContent="Using "+i.all_gb.toFixed(1)+" GB. Needledrop always keeps them.";
 }
 $("opensettings").onclick=async()=>{
@@ -1110,6 +1113,20 @@ $("opensettings").onclick=async()=>{
     $("voice").value=S.settings.voice||"en_GB-jenny_dioco-medium";
   }
 };
+async function setDiscogs(text){
+  $("dgsave").disabled=$("dgremove").disabled=true;
+  if(text)$("dgstate").textContent="Checking the token with Discogs…";
+  try{
+    const r=await api("discogs_token",{text});
+    $("dgtoken").value="";await drawInfo();
+    if(r.user)$("dgstate").textContent="Discogs: linked as "+r.user+".";
+  }catch(e){await drawInfo()}
+  $("dgsave").disabled=$("dgremove").disabled=false;
+}
+$("dgsave").onclick=()=>{const t=$("dgtoken").value.trim();if(t)setDiscogs(t)};
+$("dgtoken").onkeydown=e=>{if(e.key==="Enter")$("dgsave").click()};
+$("dgremove").onclick=()=>{if(confirm("Remove the Discogs token from this PC? MiniDisc Manager uses the same one."))setDiscogs("")};
+$("dgpage").onclick=()=>api("discogs_page");
 $("voicetest").onclick=()=>say("Ready. Lower the needle when you like.",true);
 
 // ---- spoken prompts: one at a time, never over a recording being listened to

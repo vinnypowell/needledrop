@@ -975,6 +975,12 @@ class App:
         used = sum(f.stat().st_size for f in captures.rglob("*") if f.is_file()) if captures.is_dir() else 0
         return {"discogs": bool(discogs.token()), "all_gb": used / 1e9}
 
+    def api_discogs_token(self, text):
+        return {"user": discogs.set_token(text)}
+
+    def api_discogs_page(self):
+        webbrowser.open("https://www.discogs.com/settings/developers")
+
     def api_cancel(self):
         self.cancel.set()
 
@@ -996,7 +1002,7 @@ def dispatch(app, name, args):
     """Run one request from the window. Always returns {"ok": ...} or {"error": text}."""
     fn = getattr(app, "api_" + name, None)
     if name not in ("status", "state", "clip", "cover", "scan", "webcam", "speak", "voices", "pc", "level", "crate", "hush"):
-        logging.info("request %s %s", name, "" if name == "edit" else args)
+        logging.info("request %s %s", name, "" if name in ("edit", "discogs_token") else args)     # never the token
     try:
         if not fn:
             raise RuntimeError(f"Unknown request {name}")
