@@ -14,6 +14,14 @@ Get it from [the latest release](https://github.com/vinnypowell/needledrop/relea
 The download is large because everything is inside: the surround models, the voices and FFmpeg. It is not signed, so Windows
 SmartScreen may ask: **More info**, then **Run anyway**.
 
+## New in 1.1.0
+
+- **Better track splits:** a brief dip in a fade-out no longer hides the real gap between two tracks.
+- **Turning the record over** no longer starts the next side before the needle is down.
+- Splits shown while a side records are marked as provisional; sides are listed as Side A, B, C, with what is still to record.
+- **Zoom** into the waveform (buttons or mouse wheel) to place a split exactly.
+- **Save Tracks (MD)** sends an album to MiniDisc Manager without keeping a copy in your music folder.
+
 ## What it does
 
 - The needle drop starts the recording and the run-out groove stops it.
