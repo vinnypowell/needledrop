@@ -14,6 +14,12 @@ Get it from [the latest release](https://github.com/vinnypowell/needledrop/relea
 The download is large because everything is inside: the surround models, the voices and FFmpeg. It is not signed, so Windows
 SmartScreen may ask: **More info**, then **Run anyway**.
 
+## New in 1.2.0
+
+- **No more stopping early:** a long fade and a quiet opening are no longer taken for the run-out while the track listing says there is more on the side.
+- The first track's name is spoken, not only the later ones.
+- The tab for the whole record says LP, 12", 10" or 7".
+
 ## New in 1.1.0
 
 - **Better track splits:** a brief dip in a fade-out no longer hides the real gap between two tracks.
