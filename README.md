@@ -14,6 +14,13 @@ Get it from [the latest release](https://github.com/vinnypowell/needledrop/relea
 The download is large because everything is inside: the surround models, the voices and FFmpeg. It is not signed, so Windows
 SmartScreen may ask: **More info**, then **Run anyway**.
 
+## New in 1.3.0
+
+- **Choose your sides:** untick a side before recording it, or a track before saving it.
+- **Stop side** ends one side and waits for the next; **Finish recording** ends the session.
+- **French, German, Dutch and Spanish**, with spoken prompts in natural offline voices.
+- Spoken prompts say "Number" for "No." before a number.
+
 ## New in 1.2.0
 
 - **No more stopping early:** a long fade and a quiet opening are no longer taken for the run-out while the track listing says there is more on the side.
